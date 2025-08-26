@@ -525,7 +525,6 @@ import EmptyStatePlaceholder from '@/components/empty-state-placeholder.vue'
 import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 import auth from '@/components/auth-mixin'
-import i18n_mixin from '@/components/i18n-mixin'
 import connectionHealth from '@/components/connection-health-mixin'
 import sseEvents from '@/components/sse-events-mixin'
 
@@ -542,10 +541,9 @@ import { useUserStore } from '@/js/stores/useUserStore'
 import { useComponentsStore } from '@/js/stores/useComponentsStore'
 import { useSemanticsStore } from '@/js/stores/useSemanticsStore'
 import { useModelStore } from '@/js/stores/useModelStore'
-import { use } from 'marked'
 
 export default {
-  mixins: [auth, i18n_mixin, connectionHealth, sseEvents],
+  mixins: [auth, connectionHealth, sseEvents],
   components: {
     EmptyStatePlaceholder,
     PanelRight,
@@ -690,9 +688,9 @@ export default {
           f7.params.smartSelect.pageBackLinkText = this.$t('dialogs.back')
           f7.params.smartSelect.nothingFoundText = this.$t('dialogs.search.nothingFound')
         })
-        .catch((err) => {
-          console.error('Error loading locale messages: ', err)
-        })
+          .catch((err) => {
+            console.error('Error loading locale messages: ', err)
+          })
 
         loadLocaleMessages('about', this.localSetLocaleMessage)
       }
@@ -782,7 +780,6 @@ export default {
         .then((rootResponse) => {
           // store the REST API services present on the system
           useRuntimeStore().setRootResource(rootResponse)
-          // this.updateLocale(this.globalSetLocaleMessage)
           if (!useRuntimeStore().apiEndpoint('auth')) useUserStore().setNoAuth(true)
           return rootResponse
         })

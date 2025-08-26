@@ -31,7 +31,7 @@
             smart-select
             :smart-select-params="{ openIn: 'popup', searchbar: true, closeOnSelect: true }">
             <select name="region" v-model="region">
-              <option disabled value=""/>
+              <option disabled value="" />
               <option v-for="option in availableRegions"
                       :key="option.value"
                       :value="option.value">
@@ -44,7 +44,7 @@
             smart-select
             :smart-select-params="{ openIn: 'popup', searchbar: true, virtualList: true, closeOnSelect: true, virtualListHeight: theme.aurora ? 32 : undefined, }">
             <select name="timezone" v-model="timezone">
-              <option disabled value=""/>
+              <option disabled value="" />
               <option v-for="option in availableTimezones"
                       :key="option.value"
                       :value="option.value">
@@ -298,15 +298,6 @@
 
       <f7-tab id="finish">
         <f7-block style="margin-top: 8rem">
-          <!-- no going back on this last screen!
-                  <f7-link
-                  icon-ios="f7:arrow_left"
-                  icon-aurora="f7:arrow_left"
-                  icon-md="material:arrow_back"
-                  tab-link="#package"
-                  color="blue"
-                  tab-link-active
-                ></f7-link>-->
           <f7-login-screen-title>{{ t('setupwizard.welcome.title') }}</f7-login-screen-title>
         </f7-block>
         <f7-block v-if="bindingInstalled">
@@ -315,6 +306,7 @@
         <f7-block class="display-flex flex-direction-column padding" style="margin-top: 4rem">
           <div>
             <f7-button large
+                       fill
                        color="blue"
                        :text="t('setupwizard.welcome.getStarted')"
                        @click="finish" />
@@ -357,9 +349,7 @@
 <script>
 import { nextTick, defineAsyncComponent } from 'vue'
 import { f7, theme } from 'framework7-vue'
-import { mapStores } from 'pinia'
 
-import i18n_mixin from '@/components/i18n-mixin'
 import { useI18n } from 'vue-i18n'
 import { loadLocaleMessages } from '@/js/i18n'
 import AddonsSetupWizard from '@/components/addons/addons-setup-wizard.vue'
@@ -367,7 +357,6 @@ import AddonsSetupWizard from '@/components/addons/addons-setup-wizard.vue'
 import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 export default {
-  mixins: [i18n_mixin],
   components: {
     'parameter-location': defineAsyncComponent(() => import('@/components/config/controls/parameter-location.vue')),
     'parameter-options': defineAsyncComponent(() => import('@/components/config/controls/parameter-options.vue')),
@@ -375,8 +364,6 @@ export default {
   },
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local' })
-
-    loadLocaleMessages('setup-wizard', setLocaleMessage)
 
     return { t, theme, setLocaleMessage }
   },
@@ -449,7 +436,7 @@ export default {
         timezone: this.timezone
       }).then(() => {
         f7.emit('localeChanged')
-        f7.tab.show("#location")
+        f7.tab.show('#location')
       })
     },
     getCurrentPosition () {
@@ -496,7 +483,7 @@ export default {
     },
     showNetwork () {
       if (this.networkConfigDescription?.options?.length > 1) {
-        f7.tab.show("#network")
+        f7.tab.show('#network')
       } else {
         this.skipNetwork()
       }
@@ -532,7 +519,7 @@ export default {
           this.updateAddonSelection([], this.recommendedAddonsByType('persistence'))
         })
       }
-      f7.tab.show("#persistence")
+      f7.tab.show('#persistence')
     },
     selectPersistence () {
       this.showAddons()
@@ -555,7 +542,7 @@ export default {
           this.updateAddonSelection([], this.selectedAddons.filter((a) => !this.preSelectedAddon(a)))
         })
       }
-      f7.tab.show("#addons")
+      f7.tab.show('#addons')
     },
     /**
      * Manages the loading process of suggested add-ons.
@@ -626,7 +613,7 @@ export default {
 
       this.toInstallAddons = this.toInstallAddons.filter((a) => !a.installed)
       this.installingAddons = true
-      f7.tab.show("#wait", false)
+      f7.tab.show('#wait', false)
 
       this.bindingInstalled = this.toInstallAddons.find((a) => a.type === 'binding')
       const addonsCount = this.toInstallAddons.length
@@ -691,7 +678,7 @@ export default {
       this.showFinish()
     },
     showFinish () {
-      this.$refs.finish.show()
+      f7.tab.show('#finish')
     },
     finish () {
       f7.panel.get('left').enableVisibleBreakpoint()
