@@ -128,7 +128,6 @@ import { useI18n } from 'vue-i18n'
 import { loadLocaleMessages } from '@/js/i18n'
 
 import { useStatesStore } from '@/js/stores/useStatesStore'
-import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 export default {
   props: {
@@ -141,7 +140,7 @@ export default {
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local' })
 
-    loadLocaleMessages([useRuntimeStore().locale, 'en'], 'habot', setLocaleMessage)
+    loadLocaleMessages('habot', setLocaleMessage)
 
     return {
       t

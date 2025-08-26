@@ -8,7 +8,7 @@
            @page:init="pageBeforeIn"
            @page:beforeout="pageBeforeOut">
     <f7-tabs animated>
-      <f7-tab id="intro" ref="intro" tab-active>
+      <f7-tab id="intro" tab-active>
         <f7-login-screen-title>
           <img class="intro-logo" src="@/images/openhab-logo.svg" type="image/svg+xml">
         </f7-login-screen-title>
@@ -17,12 +17,11 @@
             :title="t('setupwizard.language')"
             smart-select
             :smart-select-params="{ openIn: 'popup', searchbar: true, closeOnSelect: true, }">
-            <select name="language" @change="(evt) => language = evt.target.value">
-              <option value="" :selected="!language ? true : null" />
+            <select name="language" v-model="language">
+              <option disabled value="" />
               <option v-for="option in availableLanguages"
                       :key="option.value"
-                      :value="option.value"
-                      :selected="language === option.value ? true : null">
+                      :value="option.value">
                 {{ option.label }}
               </option>
             </select>
@@ -31,12 +30,11 @@
             :title="t('setupwizard.region')"
             smart-select
             :smart-select-params="{ openIn: 'popup', searchbar: true, closeOnSelect: true }">
-            <select name="region" @change="(evt) => (region = evt.target.value)">
-              <option value="" :selected="!region ? true : null" />
+            <select name="region" v-model="region">
+              <option disabled value=""/>
               <option v-for="option in availableRegions"
                       :key="option.value"
-                      :value="option.value"
-                      :selected="region === option.value ? true : null">
+                      :value="option.value">
                 {{ option.label }}
               </option>
             </select>
@@ -45,12 +43,11 @@
             :title="t('setupwizard.timezone')"
             smart-select
             :smart-select-params="{ openIn: 'popup', searchbar: true, virtualList: true, closeOnSelect: true, virtualListHeight: theme.aurora ? 32 : undefined, }">
-            <select name="timezone" @change="(evt) => timezone = evt.target.value">
-              <option value="" />
+            <select name="timezone" v-model="timezone">
+              <option disabled value=""/>
               <option v-for="option in availableTimezones"
                       :key="option.value"
-                      :value="option.value"
-                      :selected="timezone === option.value ? true : null">
+                      :value="option.value">
                 {{ option.label }}
               </option>
             </select>
@@ -72,7 +69,7 @@
         </f7-block>
       </f7-tab>
 
-      <f7-tab id="location" ref="location">
+      <f7-tab id="location">
         <f7-block>
           <f7-link
             icon-ios="f7:arrow_left"
@@ -130,7 +127,7 @@
         </f7-block>
       </f7-tab>
 
-      <f7-tab id="network" ref="network">
+      <f7-tab id="network">
         <f7-block>
           <f7-link
             icon-ios="f7:arrow_left"
@@ -174,7 +171,7 @@
         </f7-block>
       </f7-tab>
 
-      <f7-tab id="persistence" ref="persistence">
+      <f7-tab id="persistence">
         <f7-block>
           <f7-link
             icon-ios="f7:arrow_left"
@@ -223,7 +220,7 @@
         </f7-block>
       </f7-tab>
 
-      <f7-tab id="addons" ref="addons">
+      <f7-tab id="addons">
         <f7-block>
           <f7-link
             icon-ios="f7:arrow_left"
@@ -277,7 +274,7 @@
         </f7-block>
       </f7-tab>
 
-      <f7-tab id="wait" ref="wait">
+      <f7-tab id="wait">
         <f7-block>
           <f7-link
             icon-ios="f7:arrow_left"
@@ -299,7 +296,7 @@
         </f7-block>
       </f7-tab>
 
-      <f7-tab id="finish" ref="finish">
+      <f7-tab id="finish">
         <f7-block style="margin-top: 8rem">
           <!-- no going back on this last screen!
                   <f7-link
@@ -360,9 +357,11 @@
 <script>
 import { nextTick, defineAsyncComponent } from 'vue'
 import { f7, theme } from 'framework7-vue'
+import { mapStores } from 'pinia'
+
 import i18n_mixin from '@/components/i18n-mixin'
 import { useI18n } from 'vue-i18n'
-import { i18n, loadLocaleMessages } from '@/js/i18n'
+import { loadLocaleMessages } from '@/js/i18n'
 import AddonsSetupWizard from '@/components/addons/addons-setup-wizard.vue'
 
 import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
@@ -377,9 +376,9 @@ export default {
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local' })
 
-    loadLocaleMessages([useRuntimeStore().locale, 'en'], 'setup-wizard', setLocaleMessage)
+    loadLocaleMessages('setup-wizard', setLocaleMessage)
 
-    return { t, theme }
+    return { t, theme, setLocaleMessage }
   },
   data () {
     return {
@@ -438,8 +437,8 @@ export default {
   watch: {
     locale (val) {
       useRuntimeStore().locale = this.locale
-      this.updateLocale()
-      i18n.global.locale = val
+      loadLocaleMessages('setup-wizard', this.setLocaleMessage)
+      // watch on useRuntimeStore().locale in App.vue will update globals
     }
   },
   methods: {
@@ -450,7 +449,7 @@ export default {
         timezone: this.timezone
       }).then(() => {
         f7.emit('localeChanged')
-        this.$refs.location.show()
+        f7.tab.show("#location")
       })
     },
     getCurrentPosition () {
@@ -471,14 +470,13 @@ export default {
       }
     },
     skipSetup () {
-      const self = this
       f7.dialog.confirm(
         this.t('setupwizard.skipSetup.confirm.message'),
         this.t('setupwizard.skipSetup.confirm.title'),
         () => {
-          self.f7.panel.get('left').enableVisibleBreakpoint()
+          f7.panel.get('left').enableVisibleBreakpoint()
           nextTick(() => {
-            self.f7.views.main.router.navigate('/', {
+            f7.views.main.router.navigate('/', {
               transition: 'f7-circle',
               clearPreviousHistory: true
             })
@@ -498,7 +496,7 @@ export default {
     },
     showNetwork () {
       if (this.networkConfigDescription?.options?.length > 1) {
-        this.$refs.network.show()
+        f7.tab.show("#network")
       } else {
         this.skipNetwork()
       }
@@ -534,7 +532,7 @@ export default {
           this.updateAddonSelection([], this.recommendedAddonsByType('persistence'))
         })
       }
-      this.$refs.persistence.show()
+      f7.tab.show("#persistence")
     },
     selectPersistence () {
       this.showAddons()
@@ -553,11 +551,11 @@ export default {
       if (this.addonSuggestionsReady) {
         this.updateAddonSelection([], this.selectedAddons.filter((a) => !this.preSelectedAddon(a)))
       } else {
-        this.$f7.once('addonSuggestionsReady', () => {
+        f7.once('addonSuggestionsReady', () => {
           this.updateAddonSelection([], this.selectedAddons.filter((a) => !this.preSelectedAddon(a)))
         })
       }
-      this.$refs.addons.show()
+      f7.tab.show("#addons")
     },
     /**
      * Manages the loading process of suggested add-ons.
@@ -568,19 +566,18 @@ export default {
      */
     getSuggestedAddons () {
       if (this.addonSuggestionsReady) return
-      const self = this
       let progress = 0
-      function loading () {
-        self.waitingTimeout = setTimeout(() => {
+      const loading = () => {
+        this.waitingTimeout = setTimeout(() => {
           const progressBefore = progress
           progress += 10
-          self.f7.progressbar.set('#suggestions-progress-bar-persistence', progress)
-          self.f7.progressbar.set('#suggestions-progress-bar-addons', progress)
+          f7.progressbar.set('#suggestions-progress-bar-persistence', progress)
+          f7.progressbar.set('#suggestions-progress-bar-addons', progress)
           if (progressBefore < 100) {
             loading()
           } else {
-            self.getSuggestions()
-            self.waitingForAddonSuggestions = false
+            this.getSuggestions()
+            this.waitingForAddonSuggestions = false
           }
         }, 1000)
       }
@@ -604,13 +601,12 @@ export default {
      * @emits addonSuggestionsReady once add-on suggestions are ready
      */
     getSuggestions () {
-      const self = this
-      self.$oh.api.get('/rest/addons/suggestions').then((suggestions) => {
+      this.$oh.api.get('/rest/addons/suggestions').then((suggestions) => {
         const suggestedAddons = suggestions.flatMap((s) => s.id)
-        self.selectedAddons = self.addons.filter((a) => (self.recommendedAddons.includes(a.uid) || suggestedAddons.includes(a.id)))
+        this.selectedAddons = this.addons.filter((a) => (this.recommendedAddons.includes(a.uid) || suggestedAddons.includes(a.id)))
           .sort((a, b) => a.uid.toUpperCase().localeCompare(b.uid.toUpperCase()))
-        self.addonSuggestionsReady = true
-        self.f7.emit('addonSuggestionsReady')
+        this.addonSuggestionsReady = true
+        f7.emit('addonSuggestionsReady')
       })
     },
     preSelectedAddon (addon) {
@@ -626,12 +622,11 @@ export default {
       console.log('Add-ons to install:', this.toInstallAddons.map((a) => a.uid))
     },
     installAddons () {
-      const self = this
       const checkInterval = 2 // check the add-ons statuses every 2 seconds
 
       this.toInstallAddons = this.toInstallAddons.filter((a) => !a.installed)
       this.installingAddons = true
-      this.$refs.wait.show(false)
+      f7.tab.show("#wait", false)
 
       this.bindingInstalled = this.toInstallAddons.find((a) => a.type === 'binding')
       const addonsCount = this.toInstallAddons.length
@@ -639,9 +634,9 @@ export default {
 
       const progressDialog = f7.dialog.progress(this.t('setupwizard.addons.installing'), progress)
 
-      const checkAddonStatus = function (addon) {
+      const checkAddonStatus = (addon) => {
         return new Promise((resolve, reject) => {
-          self.$oh.api.get('/rest/addons/' + addon.uid).then((data) => {
+          this.$oh.api.get('/rest/addons/' + addon.uid).then((data) => {
             if (data.installed) {
               console.log(`Add-on ${addon.uid} installed!`)
               resolve(data)
@@ -656,23 +651,23 @@ export default {
         })
       }
 
-      const installNextAddon = function () {
+      const installNextAddon = () => {
         // no more add-ons to install => go to next screen
-        if (!self.toInstallAddons.length) {
+        if (!this.toInstallAddons.length) {
           progressDialog.close()
           progressDialog.destroy()
-          self.showFinish()
+          this.showFinish()
           return
         }
 
         // install next add-on
-        progressDialog.setText(self.t('setupwizard.addons.progress', { current: addonsCount - self.toInstallAddons.length + 1, total: addonsCount }))
-        progressDialog.setProgress(((addonsCount - self.toInstallAddons.length + 1) / addonsCount) * 100)
-        const addon = self.toInstallAddons.shift()
+        progressDialog.setText(this.t('setupwizard.addons.progress', { current: addonsCount - this.toInstallAddons.length + 1, total: addonsCount }))
+        progressDialog.setProgress(((addonsCount - this.toInstallAddons.length + 1) / addonsCount) * 100)
+        const addon = this.toInstallAddons.shift()
         console.log('Installing add-on: ' + addon.uid)
-        progressDialog.setTitle(self.t('setupwizard.addons.installingAddon', { addon: addon.label }))
+        progressDialog.setTitle(this.t('setupwizard.addons.installingAddon', { addon: addon.label }))
 
-        self.$oh.api.post('/rest/addons/' + addon.uid + '/install', {}, 'text').then(() => {
+        this.$oh.api.post('/rest/addons/' + addon.uid + '/install', {}, 'text').then(() => {
           const checkTimer = setInterval(() => {
             checkAddonStatus(addon).then(() => {
               clearInterval(checkTimer)

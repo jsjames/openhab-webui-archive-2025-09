@@ -11,12 +11,9 @@ import GenericWidgetComponent from './components/widgets/generic-widget-componen
 import DeveloperDockIcon from './components/developer/developer-dock-icon.vue'
 
 // Import Framework7
-// @ts-expect-error   TODO-V3.0
 import Framework7 from 'framework7/lite-bundle'
-// @ts-expect-error   TODO-V3.0
-import Framework7Vue, { registerComponents } from 'framework7-vue/bundle'
-// @ts-expect-error   TODO-V3.0
 import { getDevice } from 'framework7'
+import Framework7Vue, { registerComponents } from 'framework7-vue/bundle'
 import 'framework7/css/bundle'
 
 // Import Icons and App Custom Styles
@@ -27,16 +24,8 @@ import '@/css/app.styl'
 // Import openHAB API helpers
 import openhab from '@/js/openhab/index'
 
-// Import AsyncComputed
-// import AsyncComputed from 'vue-async-computed'
-
 import AsyncComputed from 'vue-async-computed'
 
-// Import vue-magic-grid
-// import MagicGrid from 'vue-magic-grid'
-// Vue.use(MagicGrid)
-
-// Import App Component
 import App from './App.vue'
 
 // Init Framework7-Vue Plugin
@@ -45,7 +34,6 @@ Framework7.use(Framework7Vue)
 // initialize i18n
 import { i18n } from '@/js/i18n'
 
-// Import Fullscreen Plugin
 import fullscreen from 'vue-fullscreen'
 
 // Import clipboard plugin
@@ -53,6 +41,7 @@ import VueClipboard from 'vue3-clipboard'
 
 import { createPinia } from 'pinia'
 const pinia = createPinia()
+
 const app = createApp(App)
 
 // Register all Framework7 Vue components

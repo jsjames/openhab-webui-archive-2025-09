@@ -417,7 +417,6 @@ import ChartCalendar from './chart-calendar'
 
 import { useUserStore } from '@/js/stores/useUserStore'
 import { useComponentsStore } from '@/js/stores/useComponentsStore'
-import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 import { useI18n } from 'vue-i18n'
 import { loadLocaleMessages } from '@/js/i18n'
@@ -435,7 +434,7 @@ export default {
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local' })
 
-    loadLocaleMessages([useRuntimeStore().locale, 'en'], 'analyzer', setLocaleMessage)
+    loadLocaleMessages('analyzer', setLocaleMessage)
 
     return {
       t, f7, theme

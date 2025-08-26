@@ -1,4 +1,6 @@
-import { createI18n, type I18n, type I18nOptions } from 'vue-i18n'
+import { createI18n, type I18n } from 'vue-i18n'
+
+import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 /**
  * Load locale messages for a specific path and set them in the i18n instance.
@@ -8,13 +10,17 @@ import { createI18n, type I18n, type I18nOptions } from 'vue-i18n'
  * @param setLocaleMessage Function to set the loaded locale messages - should be optained from useI18n with either 'local' or 'global' useScope from the setup function
  * @returns Promise that resolves when all messages are loaded.
  */
-export async function loadLocaleMessages (locales : string[], dir : string, setLocaleMessage: (locale: string, messages: any) => void) {
-
-  const allMessages: { [key: string]: any} = {}
-  const localeFiles: Set<string> = new Set([...locales, ...locales.map((l) => l.split('-')[0])])
+export async function loadLocaleMessages (dir : string, setLocaleMessage: (locale: string, messages: any) => void) {
+  // use set to avoid loading the same locale multiple times
+  const localeFiles: Set<string> = new Set([
+    useRuntimeStore().locale,
+    useRuntimeStore().locale.split('-')[0],
+    useRuntimeStore().fallbackLocale,
+    useRuntimeStore().fallbackLocale.split('-')[0]
+  ])
   const localeFilesArray = Array.from(localeFiles)
 
-  console.log('Loading locale messages...', localeFilesArray)
+  console.log(`Loading locale messages: ${dir} for locales:`, localeFilesArray)
 
   return Promise.allSettled(
     localeFilesArray.map((locale) => import(`../assets/i18n/${dir}/${locale}.json`))
@@ -28,17 +34,18 @@ export async function loadLocaleMessages (locales : string[], dir : string, setL
   })
 }
 
-const i18nOptions : I18nOptions = {
+export const i18n: I18n = createI18n({
   legacy: false,
-  locale: import.meta.env.VUE_APP_I18N_LOCALE || 'en',
-  fallbackLocale: import.meta.env.VUE_APP_I18N_FALLBACK_LOCALE || 'en',
+  locale: '',         // this will be updated when useRuntimeStore is available
+  fallbackLocale: '', // this will be updated when useRuntimeStore is available
   messages: {},
   silentFallbackWarn: true,
+  silentTranslationWarn: true,
   globalInjection: true,
-  missingWarn: false
-}
-
-export const i18n: I18n = createI18n(i18nOptions)
+  missingWarn: false,
+  fallbackRoot: true,
+  warnHtmlMessage: false
+})
 
 export function isLocaleSupported (locale: string): boolean {
   try {

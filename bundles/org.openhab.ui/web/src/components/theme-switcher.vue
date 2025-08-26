@@ -136,7 +136,7 @@ export default {
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local' })
 
-    loadLocaleMessages([useRuntimeStore().locale, 'en'], 'theme-switcher', setLocaleMessage)
+    loadLocaleMessages('theme-switcher', setLocaleMessage)
 
     return {
       t

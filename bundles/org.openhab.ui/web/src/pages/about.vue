@@ -166,7 +166,7 @@ import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 import reloadMixin from '../components/reload-mixin.js'
 
-import { i18n, loadLocaleMessages } from '@/js/i18n'
+import { loadLocaleMessages } from '@/js/i18n'
 import { useI18n } from 'vue-i18n'
 
 export default {
@@ -177,7 +177,7 @@ export default {
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local'})
 
-    loadLocaleMessages([useRuntimeStore().locale, 'en'], 'about', setLocaleMessage)
+    loadLocaleMessages('about', setLocaleMessage)
 
     return { t, setLocaleMessage }
   },

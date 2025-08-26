@@ -2,8 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 import api from '@/js/openhab/api'
-import { i18n } from '@/js/i18n'
-import { useI18n, type I18n } from 'vue-i18n'
+import { type I18n } from 'vue-i18n'
 import { useRuntimeStore } from './useRuntimeStore'
 
 import { type Tag } from '@/types/openhab'

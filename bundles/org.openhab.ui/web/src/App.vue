@@ -31,7 +31,7 @@
         </f7-link>
         <f7-list v-if="ready">
           <f7-list-item v-if="runtimeStore.apiEndpoint('ui') && (!pages || !pages.length)">
-            <span><em>{{ $t('sidebar.noPages') }}</em></span>
+            <span><em>{{ t('sidebar.noPages') }}</em></span>
           </f7-list-item>
           <f7-list-item
             v-for="page in pages"
@@ -49,13 +49,13 @@
         </f7-list>
         <f7-block-title
           v-if="userStore.isAdmin()">
-          {{ $t('sidebar.administration') }}
+          {{ t('sidebar.administration') }}
         </f7-block-title>
         <!-- Settings -->
         <f7-list class="admin-links" v-if="userStore.isAdmin()">
           <f7-list-item
             link="/settings/"
-            :title="$t('sidebar.settings')"
+            :title="t('sidebar.settings')"
             view=".view-main"
             panel-close
             :animate="false"
@@ -187,7 +187,7 @@
           <!-- Add-on Store -->
           <f7-list-item
             link="/addons/"
-            :title="$t('sidebar.addOnStore')"
+            :title="t('sidebar.addOnStore')"
             view=".view-main"
             panel-close
             :animate="false"
@@ -222,7 +222,7 @@
           <!-- Developer Tools -->
           <f7-list-item
             link="/developer/"
-            :title="$t('sidebar.developerTools')"
+            :title="t('sidebar.developerTools')"
             panel-close
             :animate="false"
             :class="{ currentsection: currentPath.developer?.$end }">
@@ -300,7 +300,7 @@
         <f7-list class="admin-links">
           <f7-list-item
             link="/about/"
-            :title="$t('sidebar.helpAbout')"
+            :title="t('sidebar.helpAbout')"
             view=".view-main"
             panel-close
             :class="{ currentsection: currentPath.about }">
@@ -330,7 +330,7 @@
                   !userStore.user &&
                     !componentsStore.pages().filter(p => p.uid !== 'overview').length"
                 class="hint-signin">
-                <em>{{ $t('sidebar.tip.signIn') }}<br><f7-icon f7="arrow_down" size="20" /></em>
+                <em>{{ t('sidebar.tip.signIn') }}<br><f7-icon f7="arrow_down" size="20" /></em>
               </div>
               <f7-button
                 @click="authorize(false)"
@@ -339,7 +339,7 @@
                 large
                 color="gray"
                 icon-size="43"
-                :tooltip="$t('sidebar.unlockAdmin')" />
+                :tooltip="t('sidebar.unlockAdmin')" />
             </div>
             <f7-list v-if="userStore.user" media-list>
               <f7-list-item
@@ -389,21 +389,21 @@
     <f7-block v-if="!ready && communicationFailureMsg" class="block-narrow">
       <empty-state-placeholder
         icon="wifi_slash"
-        :title="$t('error.notReachable.title')"
-        :text="$t('error.notReachable.msg') + '<br/><br/>Error: ' + communicationFailureMsg" />
+        :title="t('error.notReachable.title')"
+        :text="t('error.notReachable.msg') + '<br/><br/>Error: ' + communicationFailureMsg" />
       <f7-col>
         <f7-list>
           <f7-list-button color="blue" @click="loadData">
-            {{ $t('dialogs.retry') }}
+            {{ t('dialogs.retry') }}
           </f7-list-button>
           <f7-list-button color="blue" @click="reload">
-            {{ $t('about.reload.reloadApp') }}
+            {{ t('about.reload.reloadApp') }}
           </f7-list-button>
           <f7-list-button
             v-if="showCachePurgeOption"
             color="red"
             @click="purgeServiceWorkerAndCaches">
-            {{ $t('about.reload.purgeCachesAndRefresh') }}
+            {{ t('about.reload.purgeCachesAndRefresh') }}
           </f7-list-button>
         </f7-list>
       </f7-col>
@@ -522,12 +522,14 @@ import routes from '@/js/routes.js'
 import PanelRight from '@/pages/panel-right.vue'
 import EmptyStatePlaceholder from '@/components/empty-state-placeholder.vue'
 
+import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
+
 import auth from '@/components/auth-mixin'
 import i18n_mixin from '@/components/i18n-mixin'
 import connectionHealth from '@/components/connection-health-mixin'
 import sseEvents from '@/components/sse-events-mixin'
 
-import { i18n } from '@/js/i18n'
+import { i18n, loadLocaleMessages } from '@/js/i18n'
 import dayjs from 'dayjs'
 import dayjsLocales from 'dayjs/locale.json'
 import { useI18n } from 'vue-i18n'
@@ -538,9 +540,9 @@ import { useUIOptionsStore } from '@/js/stores/useUIOptionsStore'
 import { useStatesStore } from '@/js/stores/useStatesStore'
 import { useUserStore } from '@/js/stores/useUserStore'
 import { useComponentsStore } from '@/js/stores/useComponentsStore'
-import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 import { useSemanticsStore } from '@/js/stores/useSemanticsStore'
 import { useModelStore } from '@/js/stores/useModelStore'
+import { use } from 'marked'
 
 export default {
   mixins: [auth, i18n_mixin, connectionHealth, sseEvents],
@@ -550,13 +552,17 @@ export default {
     DeveloperDock: defineAsyncComponent(() => import(/* webpackChunkName: "admin-base" */ '@/components/developer/developer-dock.vue'))
   },
   setup () {
-    const { t, setLocaleMessage : globalSetLocaleMessage } = useI18n({ useScope: 'global'})
+    const { locale, fallbackLocale, setLocaleMessage : globalSetLocaleMessage } = useI18n({ useScope: 'global'})
+    const { t, setLocaleMessage : localSetLocaleMessage } = useI18n({ useScope: 'local'})
 
     connectionHealth.connectionHealthSetup()
 
     return {
       t,
-      globalSetLocaleMessage
+      localSetLocaleMessage,
+      globalSetLocaleMessage,
+      locale,
+      fallbackLocale
     }
   },
   data () {
@@ -666,10 +672,35 @@ export default {
         }
       },
       immediate: true // provides initial (not changed yet) state
+    },
+    'runtimeStore.locale': {
+      handler: function (newValue, oldValue) {
+        console.debug('App locale change', newValue)
+        // update i18n globals
+        this.locale = useRuntimeStore().locale
+        this.fallbackLocale = useRuntimeStore().fallbackLocale
+
+        loadLocaleMessages('common', this.globalSetLocaleMessage).then(() => {
+          f7.params.dialog.buttonOk = this.$t('dialogs.ok')
+          f7.params.dialog.buttonCancel = this.$t('dialogs.cancel')
+          f7.params.smartSelect.searchbarDisableText = this.$t('dialogs.cancel')
+          f7.params.smartSelect.searchbarPlaceholder = this.$t('dialogs.search')
+          f7.params.smartSelect.sheetCloseLinkText = this.$t('dialogs.done')
+          f7.params.smartSelect.popupCloseLinkText = this.$t('dialogs.close')
+          f7.params.smartSelect.pageBackLinkText = this.$t('dialogs.back')
+          f7.params.smartSelect.nothingFoundText = this.$t('dialogs.search.nothingFound')
+        })
+        .catch((err) => {
+          console.error('Error loading locale messages: ', err)
+        })
+
+        loadLocaleMessages('about', this.localSetLocaleMessage)
+      }
     }
   },
   methods: {
     loadData (useCredentials) {
+      performance.mark('loadDataStart')
       const useCredentialsPromise = useCredentials ? this.setBasicCredentials() : Promise.resolve()
       return useCredentialsPromise
         .then(() => {
@@ -751,8 +782,7 @@ export default {
         .then((rootResponse) => {
           // store the REST API services present on the system
           useRuntimeStore().setRootResource(rootResponse)
-          console.log('setRootResource')
-          this.updateLocale(this.globalSetLocaleMessage)
+          // this.updateLocale(this.globalSetLocaleMessage)
           if (!useRuntimeStore().apiEndpoint('auth')) useUserStore().setNoAuth(true)
           return rootResponse
         })
@@ -898,7 +928,7 @@ export default {
         title.unshift(useComponentsStore().page(this.currentPath.page?.$key)?.config?.label)
       } else if (this.currentPath.overview) {
         const config = useComponentsStore().page('overview')?.config
-        const localizedTitle = this.$t(`home.${this.currentPath.$key}.title`)
+        const localizedTitle = this.t(`home.${this.currentPath.$key}.title`)
         title.unshift(
           config?.browserTitle || (config?.label === 'Overview' ? localizedTitle : config?.label)
         )
@@ -907,7 +937,7 @@ export default {
         this.currentPath.equipment ||
         this.currentPath.properties
       ) {
-        title.unshift(this.$t(`home.${this.currentPath.$key}.title`))
+        title.unshift(this.t(`home.${this.currentPath.$key}.title`))
       } else if (this.currentPath.settings?.addons && navbarTitle()) {
         // The navbar title on these pages starts with "Configure ....", so don't add "Settings" in front of it
         title.unshift(navbarTitle())
@@ -951,7 +981,7 @@ export default {
     this.AddonTitles = AddonTitles
 
     // special treatment for this option because it's needed to configure the app initialization
-    /*
+    /* TODO-V3 - do we still need this here?
     useUIOptionsStore().pageTransitionAnimation =
       localStorage.getItem('openhab.ui:theme.pagetransition') || 'enabled';
     */
@@ -993,6 +1023,7 @@ export default {
   mounted () {
     console.log('App mounted')
     f7ready(async (f7) => {
+      performance.mark('f7ready')
       this.updateThemeOptions()
 
       this.tryExchangeAuthorizationCode().then((user) => {

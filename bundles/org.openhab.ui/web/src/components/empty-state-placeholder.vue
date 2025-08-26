@@ -19,7 +19,6 @@
 <script>
 import { useI18n } from 'vue-i18n'
 import { loadLocaleMessages } from '@/js/i18n'
-import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 
 export default {
   props: {
@@ -30,7 +29,7 @@ export default {
   setup () {
     const { t, setLocaleMessage } = useI18n({ useScope: 'local' })
 
-    loadLocaleMessages([useRuntimeStore().locale, 'en'], 'empty-states', setLocaleMessage)
+    loadLocaleMessages('empty-states', setLocaleMessage)
 
     return {
       t,
