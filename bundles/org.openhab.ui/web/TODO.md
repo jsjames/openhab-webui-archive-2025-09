@@ -2,7 +2,7 @@ TODO
 - [] HIGH - Swiper-slide needs to be retrofited with new (https://v6.framework7.io/vue/migration-from-v5#swiper)
 - [] HIGH - TODO-V3 comments in code need to be cleaned up / examined
 - [] HIGH - fix remaining lint errors
-- [] HIGH - test startup wizard
+- [x] HIGH - test startup wizard
 - [x] MED - Codemirror - codemirror is basically in place, but many of the addon features need to be added
 - [x] LOW - Update storage from vuex to pinia - all done with the exception of model store
 - [] LOW - (after vue3 port) Clean up tabs - there's a lot of unecessary code that is handled automatically by vue3 - like @click=switchTab
@@ -19,6 +19,9 @@ BUGS
 - [x] Blockly tool bar at button not showing up
 - [] Blockly multi drag/drop not working - recommend upgrading the library, but it requires blockley v11
 - [x] login is flaky
+
+TO TEST
+- [] basicui when installed on server
 
 - [x] HIGH - production build scripts and reporting
 - [x] HIGH - no babel support - is this needed moving forward? - Vite has built-in support for this.

@@ -281,8 +281,7 @@ export default {
     },
     onPageAfterIn () {
       if (this.ready) {
-        console.log('home2 - startTrackingState')
-        // useStatesStore().startTrackingStates()
+        useStatesStore().startTrackingStates()
       }
     },
     onPageBeforeOut () {

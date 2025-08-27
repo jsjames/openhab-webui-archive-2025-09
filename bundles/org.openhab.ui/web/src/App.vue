@@ -370,7 +370,7 @@
     <f7-panel right
               reveal
               dark
-              v-if="false">
+              v-if="ready">
       <panel-right />
       <!-- <f7-view url="/panel-right/"></f7-view> -->
     </f7-panel>
@@ -478,6 +478,8 @@
       width 100%
       margin-bottom 0
       height calc(var(--f7-tabbar-labels-height) + var(--f7-safe-area-bottom))
+      ul
+        height 100%
   .breakpoint-pin
     position fixed
     top calc(var(--f7-safe-area-top))
@@ -660,7 +662,7 @@ export default {
     ...mapStores(useUIOptionsStore, useComponentsStore, useUserStore, useRuntimeStore)
   },
   watch: {
-    'useStatesStore().sseConnected': {
+    'statesStore.sseConnected': {
       handler: function (connected) {
         console.debug('sseConnected', connected)
         if (window.OHApp && typeof window.OHApp.sseConnected === 'function') {

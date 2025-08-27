@@ -23,7 +23,7 @@
       <f7-link class="left" :class="{ disabled: selectedTag == null }" @click="selectTag(null)">
         Clear
       </f7-link>
-      <div class="padding-left padding-right text-align-center" style="font-size: 12px">
+      <div class="padding-left padding-right" style="font-size: 12px">
         <div>
           <label class="advanced-label">
             <f7-checkbox v-model:checked="showNames" />
@@ -35,11 +35,14 @@
           </label>
         </div>
       </div>
-      <f7-link v-if="selectedTag"
-               class="right details-link padding-right"
-               ref="detailsLink"
-               @click="detailsOpened = true"
-               icon-f7="chevron_up" />
+      <div>
+        <!-- needed to keep the 3 elements positioned when this link is not shown -->
+        <f7-link v-if="selectedTag"
+                 class="right details-link padding-right"
+                 ref="detailsLink"
+                 @click="detailsOpened = true"
+                 icon-f7="chevron_up" />
+      </div>
     </f7-toolbar>
 
     <f7-tabs class="semantics-editor-tabs">
@@ -210,7 +213,7 @@
             Synonyms
           </f7-link>
         </f7-toolbar>
-        <f7-block style="margin-bottom: 6rem" v-if="selectedTag && detailsTab === 'tag'">
+        <f7-block style="margin-bottom: 6rem;" v-if="selectedTag && detailsTab === 'tag'">
           <f7-list class="tag-detail" inline-labels>
             <f7-list-input label="Name"
                            :value="selectedTag.name"
@@ -273,6 +276,7 @@
 .semantics-editor-tabs
   height calc(100%)
   overflow hidden
+  --f7-page-navbar-offset 0
   .tab
     height 100%
   .design
@@ -284,22 +288,25 @@
   margin-bottom 0
   .col
     width 100% /* manually set column width because of https://github.com/openhab/openhab-webui/issues/2574 */
+  .subnavbar
+    height unset
+
 .semantics-tree
   padding 0
   border-right 1px solid var(--f7-block-strong-border-color)
   .treeview
     --f7-treeview-item-height 40px
     .treeview-item-label
-      font-size 10pt
+      font-size 11pt
       white-space nowrap
       overflow-x hidden
     .subtitle
-      font-size 8pt
+      font-size 9pt
       color var(--f7-list-item-footer-text-color)
 .semantics-details-sheet
   .toolbar
     --f7-theme-color var(--f7-color-blue)
-    --f7-theme-color-rgb var(--f7-color-blue-rgb)
+    --f7-theme-color-rgb var(--f7-color-blue-tint)
   z-index 10900
 .md .semantics-details-sheet .toolbar .link
   width 35%
@@ -342,15 +349,18 @@
     height calc(0.8*var(--f7-sheet-height))
 
 .expand-button
+  height unset
   margin-right 8px
   text-overflow unset
-  align-self center
+  align-items center
   .icon
     margin-bottom 2.75px !important
 </style>
 
 <script>
+import { defineAsyncComponent } from 'vue'
 import { f7, theme } from 'framework7-vue'
+import { mapStores } from 'pinia'
 
 import YAML from 'yaml'
 import fastDeepEqual from 'fast-deep-equal/es6'
@@ -359,13 +369,15 @@ import SemanticsTreeview from '@/components/tags/semantics-treeview.vue'
 import TagMixin from '@/components/tags/tag-mixin'
 import DirtyMixin from '@/pages/settings/dirty-mixin'
 
+import { i18n } from '@/js/i18n'
+
 import { useSemanticsStore } from '@/js/stores/useSemanticsStore'
 
 export default {
   mixins: [DirtyMixin, TagMixin],
   components: {
     SemanticsTreeview,
-    'editor': () => import(/* webpackChunkName: "script-editor" */ '@/components/config/controls/script-editor.vue')
+    'editor': defineAsyncComponent(() => import(/* webpackChunkName: "script-editor" */ '@/components/config/controls/script-editor.vue'))
   },
   setup () {
     return {
@@ -395,7 +407,8 @@ export default {
   computed: {
     ready () {
       return useSemanticsStore().ready
-    }
+    },
+    ...mapStores(useSemanticsStore)
   },
   watch: {
     semanticTags: {
@@ -406,7 +419,7 @@ export default {
       },
       deep: true
     },
-    loaded: {
+    'semanticsStore.ready': {
       handler: function (newValue, oldValue) {
         if (newValue) {
           this.load()
@@ -429,7 +442,7 @@ export default {
     },
     onPageAfterOut () {
       if (this.dirty) {
-        useSemanticsStore().loadSemantics()
+        useSemanticsStore().loadSemantics(i18n)
       }
     },
     onEditorInput (value) {

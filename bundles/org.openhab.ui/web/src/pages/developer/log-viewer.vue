@@ -327,6 +327,9 @@
 <style lang="stylus">
 .log-viewer
 
+  .subnavbar
+    height: unset
+
   /* Ensure the card takes full width and removes padding */
   .custom-card
     margin 0

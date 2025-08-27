@@ -1,6 +1,7 @@
 import '@/js/compatibility'
 import '@/js/logging'
 import '@/js/monkeypatch'
+import { Dom7, getDevice  } from 'framework7'
 
 // Import Vue
 import { createApp } from 'vue'
@@ -12,7 +13,6 @@ import DeveloperDockIcon from './components/developer/developer-dock-icon.vue'
 
 // Import Framework7
 import Framework7 from 'framework7/lite-bundle'
-import { getDevice } from 'framework7'
 import Framework7Vue, { registerComponents } from 'framework7-vue/bundle'
 import 'framework7/css/bundle'
 
@@ -49,6 +49,7 @@ registerComponents(app)
 
 app.config.globalProperties.$oh = openhab
 app.config.globalProperties.$device = getDevice()
+app.config.globalProperties.$$ = Dom7
 
 app.use(pinia)
 app.use(i18n)

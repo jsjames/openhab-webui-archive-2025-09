@@ -311,6 +311,7 @@
     padding-right 0px
 
 .expand-button
+  height unset
   margin-right 8px
   text-overflow unset
   align-self center

@@ -131,8 +131,7 @@ export default {
       }
     },
     select (event) {
-      let self = this
-      if (self.dragDropActive) return // avoid opening item properties during drag drop
+      if (this.dragDropActive) return // avoid opening item properties during drag drop
       if (Dom7(event.target).is('.treeview-toggle')) return
       if (Dom7(event.target).is('.checkbox') || Dom7(event.target).is('.icon-checkbox') || Dom7(event.target).is('input')) return
       this.$emit('selected', this.model)
