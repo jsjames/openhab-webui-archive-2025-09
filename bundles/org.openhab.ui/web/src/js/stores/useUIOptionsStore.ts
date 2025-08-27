@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
-import { Dom7 } from 'framework7/lite-bundle'
+import { Dom7 } from 'framework7'
 import { f7 } from 'framework7-vue'
 
 declare global {

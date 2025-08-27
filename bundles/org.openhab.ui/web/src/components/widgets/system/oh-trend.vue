@@ -9,7 +9,6 @@
          :gradientDirection="trendGradientDirection"
          :stroke-width="trendStrokeWidth"
          auto-draw
-         :viewWidth="width"
          smooth />
 </template>
 

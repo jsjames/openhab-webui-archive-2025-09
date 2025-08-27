@@ -70,7 +70,6 @@
 
 <script>
 import { f7, theme } from 'framework7-vue'
-import { Dom7 } from 'framework7'
 
 import ItemMetadataMixin from '@/components/item/metadata/item-metadata-mixin'
 
@@ -124,7 +123,7 @@ export default {
     const inputControl = this.$refs.duration
     const containerControl = this.$refs.picker
     if (!inputControl || !inputControl.$el || !containerControl) return
-    const inputElement = Dom7(inputControl.$el).find('input')
+    const inputElement = this.$$(inputControl.$el).find('input')
 
     if (!this.editable) return
     this.picker = f7.picker.create({

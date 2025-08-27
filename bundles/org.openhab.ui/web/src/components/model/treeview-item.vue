@@ -77,7 +77,6 @@
 </template>
 
 <script>
-import { Dom7 } from 'framework7'
 import { VueDraggableNext as Draggable } from 'vue-draggable-next'
 
 import ItemMixin from '@/components/item/item-mixin'
@@ -132,8 +131,8 @@ export default {
     },
     select (event) {
       if (this.dragDropActive) return // avoid opening item properties during drag drop
-      if (Dom7(event.target).is('.treeview-toggle')) return
-      if (Dom7(event.target).is('.checkbox') || Dom7(event.target).is('.icon-checkbox') || Dom7(event.target).is('input')) return
+      if (this.$$(event.target).is('.treeview-toggle')) return
+      if (this.$$(event.target).is('.checkbox') || this.$$(event.target).is('.icon-checkbox') || this.$$(event.target).is('input')) return
       this.$emit('selected', this.model)
       if (this.model.checkable && !this.children.length) this.check({ target: { checked: !this.model.checked } })
     },

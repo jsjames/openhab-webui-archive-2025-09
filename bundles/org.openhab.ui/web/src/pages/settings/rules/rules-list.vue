@@ -108,7 +108,7 @@
       ref="listIndex"
       v-if="$refs.rulesList"
       v-show="!$device.desktop"
-      :listEl="$refs.rulesList ? Dom7($refs.rulesList.$el) : undefined"
+      :listEl="$refs.rulesList ? $$($refs.rulesList.$el) : undefined"
       :scroll-list="true"
       :label="true" />
 
@@ -289,7 +289,6 @@
 
 <script>
 import { nextTick } from 'vue'
-import { Dom7 } from 'framework7'
 import { f7, theme } from 'framework7-vue'
 import { mapStores } from 'pinia'
 
@@ -312,7 +311,7 @@ export default {
     EmptyStatePlaceholder
   },
   setup () {
-    return { theme, Dom7 }
+    return { theme }
   },
   data () {
     return {

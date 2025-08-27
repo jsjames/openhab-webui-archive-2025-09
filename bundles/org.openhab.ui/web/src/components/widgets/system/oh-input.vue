@@ -73,7 +73,6 @@
 </style>
 
 <script>
-import { Dom7 } from 'framework7'
 import dayjs from 'dayjs'
 
 import mixin from '../widget-mixin'
@@ -183,7 +182,7 @@ export default {
   methods: {
     updated (value) {
       if (this.config.type === 'texteditor') {
-        value = Dom7(this.$refs.input.$el).find('.text-editor-content')[0].innerHTML
+        value = this.$$(this.$refs.input.$el).find('.text-editor-content')[0].innerHTML
         if (value === this.value) return
       } else if (this.config.type === 'time') {
         const oldDate = dayjs(Array.isArray[this.value] ? this.value[0] : this.value).set('millisecond', 0)

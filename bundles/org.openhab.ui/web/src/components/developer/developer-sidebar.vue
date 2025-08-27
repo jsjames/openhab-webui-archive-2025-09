@@ -685,7 +685,6 @@
 </style>
 
 <script>
-import { Dom7 } from 'framework7'
 import { f7, theme } from 'framework7-vue'
 import { nextTick } from 'vue'
 
@@ -1019,8 +1018,8 @@ export default {
     },
     showItem (evt, item) {
       evt.cancelBubble = true
-      if (Dom7(evt.target).closest('.itemlist-actions').length) return
-      const itemEl = Dom7(evt.target).closest('.itemlist-item')
+      if (this.$$(evt.target).closest('.itemlist-actions').length) return
+      const itemEl = this.$$(evt.target).closest('.itemlist-item')
       if (!itemEl.length) return
       this.openedItem = item
       nextTick(() => this.$refs.itemPopover.$el.f7Popover.open(itemEl[0]))

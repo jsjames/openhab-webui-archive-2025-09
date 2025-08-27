@@ -170,7 +170,6 @@
 
 <script>
 import { f7 } from 'framework7-vue'
-import { Dom7 } from 'framework7'
 
 import SemanticsPicker from '@/components/tags/semantics-picker.vue'
 import ItemPicker from '@/components/config/controls/item-picker.vue'
@@ -308,7 +307,7 @@ export default {
       const self = this
       const unitControl = this.$refs.unit
       if (!unitControl || !unitControl.$el) return
-      const inputElement = Dom7(unitControl.$el).find('input')
+      const inputElement = this.$$(unitControl.$el).find('input')
       this.unitAutocomplete = f7.autocomplete.create({
         inputEl: inputElement,
         openIn: 'dropdown',
@@ -343,7 +342,7 @@ export default {
       if (this.hideCategory) return
       const categoryControl = this.$refs.category
       if (!categoryControl || !categoryControl.$el) return
-      const inputElement = Dom7(categoryControl.$el).find('input')
+      const inputElement = this.$$(categoryControl.$el).find('input')
       this.categoryAutocomplete = f7.autocomplete.create({
         inputEl: inputElement,
         openIn: 'dropdown',

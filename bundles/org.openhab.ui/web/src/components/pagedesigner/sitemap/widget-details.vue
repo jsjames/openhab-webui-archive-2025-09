@@ -232,7 +232,6 @@
 
 <script>
 import { f7 } from 'framework7-vue'
-import { Dom7 } from 'framework7'
 import { Categories } from '@/assets/categories.js'
 import ItemPicker from '@/components/config/controls/item-picker.vue'
 import PersistencePicker from '@/components/config/controls/persistence-picker.vue'
@@ -288,7 +287,7 @@ export default {
     if (!this.widget) return
     const iconControl = this.$refs.icon
     if (!iconControl || !iconControl.$el) return
-    const inputElement = Dom7(iconControl.$el).find('input')
+    const inputElement = this.$$(iconControl.$el).find('input')
     this.initializeAutocomplete(inputElement)
   },
   beforeUnmount () {

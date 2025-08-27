@@ -514,7 +514,7 @@
 
 <script>
 import { nextTick, defineAsyncComponent } from 'vue'
-import { request, Dom7 } from 'framework7'
+import { request } from 'framework7'
 import { f7, f7ready } from 'framework7-vue'
 import { mapStores } from 'pinia'
 
@@ -554,8 +554,6 @@ export default {
   setup () {
     const { locale, fallbackLocale, setLocaleMessage : globalSetLocaleMessage } = useI18n({ useScope: 'global'})
     const { t, setLocaleMessage : localSetLocaleMessage } = useI18n({ useScope: 'local'})
-
-    connectionHealth.connectionHealthSetup()
 
     return {
       t,
@@ -919,7 +917,7 @@ export default {
     updateTitle () {
       const title = [this.f7params.name] // ['openHAB']
       const navbarTitle = () => {
-        return Dom7('.page-current .navbar .title')?.[0]?.textContent
+        return this.$$('.page-current .navbar .title')?.[0]?.textContent
       }
 
       // Some special cases where the title should be different
@@ -964,7 +962,7 @@ export default {
           title.unshift(path?.$key)
         }
 
-        let currentSection = Dom7('.currentsection .item-title')?.[0]?.textContent
+        let currentSection = this.$$('.currentsection .item-title')?.[0]?.textContent
         if (this.currentPath.settings?.transformations) {
           currentSection = 'Transformations'
         } else if (this.currentPath.settings?.persistence) {

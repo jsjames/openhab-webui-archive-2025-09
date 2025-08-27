@@ -55,7 +55,6 @@
 </style>
 
 <script>
-import { Dom7 } from 'framework7'
 import SitemapMixin from '@/components/pagedesigner/sitemap/sitemap-mixin'
 import { VueDraggableNext as Draggable } from 'vue-draggable-next'
 
@@ -85,7 +84,7 @@ export default {
   methods: {
     select (event) {
       let self = this
-      if (Dom7(event.target).is('.treeview-toggle')) return
+      if (this.$$(event.target).is('.treeview-toggle')) return
       this.$emit('selected', [this.widget, this.parentWidget])
     },
     onStart (event) {

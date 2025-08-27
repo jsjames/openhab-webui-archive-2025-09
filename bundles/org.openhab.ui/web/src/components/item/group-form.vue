@@ -93,7 +93,6 @@
 <script>
 import { f7 } from 'framework7-vue'
 import { nextTick } from 'vue'
-import { Dom7 } from 'framework7'
 
 import * as types from '@/assets/item-types.js'
 import uomMixin from '@/components/item/uom-mixin'
@@ -259,7 +258,7 @@ export default {
       const self = this
       const unitControl = this.$refs.groupUnit
       if (!unitControl || !unitControl.$el) return
-      const inputElement = Dom7(unitControl.$el).find('input')
+      const inputElement = this.$$(unitControl.$el).find('input')
       this.groupUnitAutocomplete = f7.autocomplete.create({
         inputEl: inputElement,
         openIn: 'dropdown',

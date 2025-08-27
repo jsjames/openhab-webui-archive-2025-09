@@ -166,7 +166,7 @@
 </style>
 
 <script>
-import { Dom7, utils } from 'framework7'
+import { utils } from 'framework7'
 import { f7 } from 'framework7-vue'
 
 import mixin from '../../widget-mixin'
@@ -196,9 +196,9 @@ export default {
     }
   },
   mounted () {
-    Dom7(this.$refs.card.$el).on('click', this.click)
-    Dom7(this.$refs.card.$el).on('taphold', this.openCell)
-    Dom7(this.$refs.card.$el).on('contextmenu', this.openCell)
+    this.$$(this.$refs.card.$el).on('click', this.click)
+    this.$$(this.$refs.card.$el).on('taphold', this.openCell)
+    this.$$(this.$refs.card.$el).on('contextmenu', this.openCell)
     window.addEventListener('popstate', this.back)
 
     this.trendWidth = this.$refs.cardContent
@@ -206,9 +206,9 @@ export default {
       : 0
   },
   beforeUnmount () {
-    Dom7(this.$refs.card.$el).off('click')
-    Dom7(this.$refs.card.$el).off('taphold')
-    Dom7(this.$refs.card.$el).off('contextmenu')
+    this.$$(this.$refs.card.$el).off('click')
+    this.$$(this.$refs.card.$el).off('taphold')
+    this.$$(this.$refs.card.$el).off('contextmenu')
     window.removeEventListener('popstate', this.back)
   },
   computed: {

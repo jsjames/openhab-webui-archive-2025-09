@@ -134,7 +134,6 @@
 
 <script>
 import { nextTick } from 'vue'
-import { Dom7 } from 'framework7'
 
 import ChannelGroup from './channel-group.vue'
 import ChannelLink from './channel-link.vue'
@@ -283,7 +282,7 @@ export default {
         if (this.isChecked(c) === checked) return
         this.toggleItemCheck(c, channelType)
       })
-      Dom7(this.$refs.channelList.$el).find('input[type="checkbox"]').forEach((i) => { Dom7(i).prop('checked', checked) })
+      this.$$(this.$refs.channelList.$el).find('input[type="checkbox"]').forEach((i) => { this.$$(i).prop('checked', checked) })
     },
     newItem (channel) {
       return this.newItems.find((i) => i.channel === channel)

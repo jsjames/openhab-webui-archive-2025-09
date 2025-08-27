@@ -59,7 +59,6 @@
 <script>
 import { f7, theme } from 'framework7-vue'
 import { nextTick } from 'vue'
-import { Dom7 } from 'framework7'
 
 export default {
   props: {
@@ -105,7 +104,7 @@ export default {
     if (!this.multiple && this.options) {
       const inputControl = this.$refs.input
       if (!inputControl || !inputControl.$el) return
-      const inputElement = Dom7(inputControl.$el).find('input')
+      const inputElement = this.$$(inputControl.$el).find('input')
       const options = this.options
       this.autoCompleteOptions = f7.autocomplete.create({
         inputEl: inputElement,
@@ -148,13 +147,13 @@ export default {
       nextTick(() => {
         const inputControl = this.$refs.input
         if (inputControl && inputControl.$el) {
-          const inputElements = Dom7(inputControl.$el).find('input')
+          const inputElements = this.$$(inputControl.$el).find('input')
           if (inputElements && inputElements.length > 0) {
             const inputElement = inputElements[0]
             inputElement.value = ''
             let prev = this.findAncestor(inputElement, 'li')?.previousElementSibling
             if (prev) {
-              let prevInput = Dom7(prev).find('input')
+              let prevInput = this.$$(prev).find('input')
               if (prevInput) {
                 prevInput.focus()
               }

@@ -22,7 +22,6 @@
 <script>
 import { f7, theme } from 'framework7-vue'
 import { nextTick } from 'vue'
-import { Dom7 } from 'framework7'
 
 export default {
   props: {
@@ -43,7 +42,7 @@ export default {
     const inputControl = this.$refs.input
     const containerControl = this.$refs.picker
     if (!inputControl || !inputControl.$el || !containerControl) return
-    const inputElement = Dom7(inputControl.$el).find('input')
+    const inputElement = this.$$(inputControl.$el).find('input')
 
     const cols = [
       // Hours

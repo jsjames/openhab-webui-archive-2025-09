@@ -23,7 +23,6 @@
 </template>
 
 <script>
-import { Dom7 } from 'framework7'
 import { useRuntimeStore } from '@/js/stores/useRuntimeStore'
 import { AddonIcons } from '@/assets/addon-store'
 
@@ -58,10 +57,10 @@ export default {
     }
   },
   mounted () {
-    Dom7(this.$refs.svgLogo).once(this.lazy ? 'lazy:loaded' : 'load', (e) => {
+    this.$$(this.$refs.svgLogo).once(this.lazy ? 'lazy:loaded' : 'load', (e) => {
       this.logoLoaded = true
     })
-    Dom7(this.$refs.svgLogo).once(this.lazy ? 'lazy:error' : 'error', (e) => {
+    this.$$(this.$refs.svgLogo).once(this.lazy ? 'lazy:error' : 'error', (e) => {
       this.svgLogoError = true
     })
   }

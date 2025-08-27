@@ -68,7 +68,6 @@
 </style>
 
 <script>
-import { Dom7 } from 'framework7'
 import { VueDraggableNext as Draggable } from 'vue-draggable-next'
 
 import { useUIOptionsStore } from '@/js/stores/useUIOptionsStore'
@@ -140,7 +139,7 @@ export default {
       }
     },
     select (event) {
-      if (Dom7(event.target).is('.treeview-toggle')) return
+      if (this.$$(event.target).is('.treeview-toggle')) return
       this.$emit('selected', this.tag)
     },
     setTagOpened (opened, uid) {
