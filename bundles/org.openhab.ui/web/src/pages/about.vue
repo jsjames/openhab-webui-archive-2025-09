@@ -18,7 +18,7 @@
         <f7-col>
           <!-- <f7-block-title>About openHAB</f7-block-title> -->
           <f7-block>
-            <img src="@/res/icons/favicon.svg"
+            <img src="/res/icons/favicon.svg"
                  type="image/svg+xml"
                  width="96"
                  class="padding float-right">

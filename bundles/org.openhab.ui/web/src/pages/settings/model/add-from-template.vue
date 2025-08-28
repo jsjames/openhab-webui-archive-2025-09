@@ -99,14 +99,18 @@
   border-bottom 1px solid var(--f7-block-strong-border-color)
   background: var(--f7-list-bg-color)
   .treeview
+    .treeview-item
+      margin-top 3px
+      margin-bottom 3px
     --f7-treeview-item-height 40px
     .treeview-item-label
-      font-size 10pt
+      font-size 11pt
       white-space nowrap
       overflow-x hidden
     .semantic-class
-      font-size 8pt
+      font-size var(--f7-chip-font-size)
       color var(--f7-list-item-footer-text-color)
+
 @media (min-width: 768px)
   .semantic-tree-wrapper
     height calc(100% - var(--f7-navbar-height))

@@ -45,7 +45,7 @@
         <generic-widget-component v-bind="$attrs" :context="childContext(context.component.slots.accordion[0])" />
       </f7-accordion-content>
     </template>
-    <template #media v-if="$slots.media">
+    <template #media v-if="$slots.media || config.icon || (config.fallbackIconToInitial && config.title && context.parent.component.config && context.parent.component.config.mediaList)">
       <oh-icon v-if="config.icon"
                :icon="config.icon"
                height="32"
@@ -169,7 +169,7 @@ export default {
   mounted () {
     mixin.mounted.call(this)
     if (this.config.divider && !this.context.editmode) {
-      nextTick(function () {
+      nextTick(() => {
         this.trimTitle()
       })
     }
