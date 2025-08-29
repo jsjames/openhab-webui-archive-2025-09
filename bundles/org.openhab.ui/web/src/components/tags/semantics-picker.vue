@@ -13,13 +13,13 @@
                   @click="openPopup('property')"
                   class="aligned-smart-select"
                   :link="editable" />
-    <f7-group-item>
+    <f7-list-group>
       <semantics-picker-popup v-if="popupType === 'class'"
                               ref="classPopup"
                               :key="'semantics-class'"
                               :item="item"
                               :hideNone="hideNone"
-                              classMode="true"
+                              :classMode="true"
                               :semanticClass="semanticClass"
                               @changed="itemChanged"
                               @close="closePopup" />
@@ -32,7 +32,7 @@
                               @changed="itemChanged"
                               :semanticProperty="semanticProperty"
                               @close="closePopup" />
-    </f7-group-item>
+    </f7-list-group>
   </f7-list>
 </template>
 

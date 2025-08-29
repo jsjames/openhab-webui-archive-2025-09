@@ -977,12 +977,6 @@ export default {
     this.AddonIcons = AddonIcons
     this.AddonTitles = AddonTitles
 
-    // special treatment for this option because it's needed to configure the app initialization
-    /* TODO-V3 - do we still need this here?
-    useUIOptionsStore().pageTransitionAnimation =
-      localStorage.getItem('openhab.ui:theme.pagetransition') || 'enabled';
-    */
-
     // load 2-way communication for native wrappers
     if (window.OHApp) {
       // tell the app to go fullscreen (if the OHApp is supported)

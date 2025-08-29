@@ -34,10 +34,12 @@ import { f7, theme } from 'framework7-vue'
 export default {
   props: {
     configDescription: Object,
-    value: String,
-    f7router: Object
+    value: String
   },
   emits: ['input'],
+  setup () {
+    return { theme }
+  },
   methods: {
     updateValue (value) {
       this.$emit('input', value)
@@ -50,7 +52,7 @@ export default {
           component: c.default
         }
 
-        this.f7router.navigate({
+        f7.views.main.router.navigate({
           url: 'cron-edit',
           route: {
             path: 'cron-edit',

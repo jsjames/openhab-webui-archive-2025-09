@@ -61,7 +61,7 @@
                           :selectedTag="selectedTag"
                           :selectedClass="selectedClass"
                           :hideNone="hideNone"
-                          picker="true"
+                          :picker="true"
                           :propertyMode="!!propertyMode"
                           :classMode="!!classMode"
                           :limitToClass="!showAllClasses" />

@@ -232,7 +232,6 @@ export const actionsMixin = {
             f7.views.main.router.navigate(modalRoute, modalProps)
             break
           case 'photos':
-            const self = this
             let photos = actionConfig[prefix + 'actionPhotos']
             let photoBrowserConfig = actionConfig[prefix + 'actionPhotoBrowserConfig']
             if (typeof photos === 'string' && photos.startsWith('[')) photos = JSON.parse(photos)
@@ -243,7 +242,7 @@ export const actionsMixin = {
                 if (typeof el === 'object') {
                   if (el.item) {
                     return new Promise((resolve, reject) => {
-                      self.$oh.api.getPlain(`/rest/items/${el.item}/state`, 'text/plain').then((data) => {
+                      this.$oh.api.getPlain(`/rest/items/${el.item}/state`, 'text/plain').then((data) => {
                         resolve({
                           url: data,
                           caption: el.caption
@@ -263,7 +262,7 @@ export const actionsMixin = {
               Promise.all(promises).then((resolvedPhotos) => {
                 let photoBrowserParams = Object.assign({}, photoBrowserConfig, { photos: resolvedPhotos })
                 // automatically select the dark theme if not specified
-                if (!photoBrowserParams.theme && self.f7.darkTheme) photoBrowserParams.theme = 'dark'
+                if (!photoBrowserParams.theme && f7.darkTheme) photoBrowserParams.theme = 'dark'
                 f7.photoBrowser.create(photoBrowserParams).open()
               })
             }
