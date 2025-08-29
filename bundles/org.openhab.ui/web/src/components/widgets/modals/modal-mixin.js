@@ -48,7 +48,7 @@ export default {
       return (this.uid.indexOf('page:') === 0) ? useComponentsStore().page(this.uid.substring(5)) : null
     },
     widget () {
-      return (this.uid.startsWith('widget:') === 0)? useComponentsStore().widget(this.uid.substring(7)) : null
+      return (this.uid.indexOf('widget:') === 0)? useComponentsStore().widget(this.uid.substring(7)) : null
     },
     standard () {
       return (this.uid.indexOf('oh-') === 0) ? { component: this.uid } : null

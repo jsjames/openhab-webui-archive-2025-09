@@ -1,5 +1,5 @@
 <template>
-  <f7-page class="user-profile-page" @page:beforein="onPageBeforeIn" @page:afterin="onPageAfterIn">
+  <f7-page class="user-profile-page" @page:beforein="onPageBeforeIn">
     <f7-navbar :title="t('profile.title')"
                back-link="Back"
                no-shadow

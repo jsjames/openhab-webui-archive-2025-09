@@ -45,7 +45,7 @@ export const useSemanticsStore = defineStore('semantics', () => {
       Synonyms.value[t.name] = t.synonyms || []
     }
     // Save labels as i18n messages
-    // @ts-expect-error   TODO-V3.0
+    // @ts-expect-error   TODO-V3.1
     i18n.global.mergeLocaleMessage(i18n.global.locale.value as string, Labels.value)
   }
 

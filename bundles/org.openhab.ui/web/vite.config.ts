@@ -20,10 +20,26 @@ export default defineConfig({
     vue({
       template: {
         compilerOptions: {
-          isCustomElement: (tag : String) => ['field', 'block', 'category', 'xml', 'mutation', 'value', 'sep', 'shadow'].includes(tag) // blockly custom elements
+          isCustomElement: (tag : string) => ['field', 'block', 'category', 'xml', 'mutation', 'value', 'sep', 'shadow'].includes(tag) // blockly custom elements
         }
       }
     }),
+    {
+      name: 'html-injector',
+      apply: 'build',
+      transformIndexHtml() {
+        return [
+          {
+            tag: 'meta',
+            injectTo: 'head-prepend',
+            attrs: {
+              'http-equiv': 'Content-Security-Policy',
+              content: "default-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' data:; img-src * data:; media-src * data: blob: media:; frame-src *; connect-src 'self' *.openhab.org raw.githubusercontent.com api.iconify.design api.unisvg.com api.simplesvg.com *; worker-src 'self' blob:;"
+            }
+          }
+        ]
+      }
+    },
     pluginDynamicImport({
       filter(id) {
         if(id.includes('/node_modules/')) {
@@ -92,19 +108,6 @@ export default defineConfig({
     outDir: resolve(outPath),
     emptyOutDir: true,
     target: ['chrome107', 'edge107', 'firefox104', 'safari11.1'],
-    /*
-    rollupOptions: {
-      plugins: [
-        pluginDynamicImportVars({
-          filter(id) {
-            if(id.includes('/node_modules/')) {
-              return true
-            }
-          }
-        })
-      ]
-    }
-    */
   },
   resolve: {
     alias: {

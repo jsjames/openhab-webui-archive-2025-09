@@ -195,7 +195,7 @@ export default {
     ItemPicker,
     ThingPicker,
     Item,
-    //TODO-V3.0 ChannelList, ReferenceError: Cannot access 'ChannelList' before initialization ???
+    // ChannelList, TODO-V3.1 ReferenceError: Cannot access 'ChannelList' before initialization ??? when viewing thing details
     ItemForm
   },
   props: {
