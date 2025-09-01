@@ -427,7 +427,7 @@ export default {
     },
     onPageBeforeOut () {
       this.stopEventSource()
-      useLastSearchQueryStore().lastRulesSearchQuery[this.type] = this.$refs.searchbar?.$el.f7Searchbar.query;
+      useLastSearchQueryStore().lastRulesSearchQuery[this.type] = this.$refs.searchbar?.$el.f7Searchbar.query
     },
     load () {
       if (this.loading) return

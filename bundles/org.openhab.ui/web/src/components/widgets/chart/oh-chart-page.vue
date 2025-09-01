@@ -57,6 +57,7 @@ export default {
     }
   },
   beforeUnmount () {
+    console.log("Chart page beforeUnmount")
     if (this.$device.ios) {
       window.removeEventListener('orientationchange', this.onOrientationChange)
     }

@@ -66,12 +66,13 @@ export default {
       return this.evaluateExpression('.period', this.speriod)
     },
     options () {
+      console.log('options recomputed')
       if (!this.config) return {}
       const chartConfig = this.config.options || {}
       if (!chartConfig.backgroundColor && useUIOptionsStore().getDarkMode() === 'dark') {
         chartConfig.backgroundColor = '#121212'
       }
-      return {
+      let _options = {
         ...chartConfig,
         grid: this.grid,
         xAxis: this.xAxis,
@@ -86,6 +87,9 @@ export default {
         toolbox: this.toolbox,
         series: this.series
       }
+
+      console.log(_options)
+      return _options
     },
     grid () {
       if (!this.context.component.slots || !this.context.component.slots.grid) return undefined

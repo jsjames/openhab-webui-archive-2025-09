@@ -124,6 +124,7 @@ export default {
       }
     },
     initOptions () {
+      console.log('initOptions recomputed: ', echartsLocale)
       return echartsLocale ? {
         locale: echartsLocale
       } : undefined
@@ -137,12 +138,14 @@ export default {
     }
   },
   mounted () {
+    console.log('Chart component mounted')
     this.ready = true
   },
   created () {
     registerTheme('dark', theme.dark)
   },
   beforeUnmount () {
+    console.log('Chart component beforeUnmount')
     if (this.calendarPicker) this.calendarPicker.destroy()
   },
   methods: {
